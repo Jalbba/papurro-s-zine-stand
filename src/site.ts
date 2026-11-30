@@ -29,7 +29,8 @@ export function mailtoPais(pais: string, idioma: Idioma = "es") {
 /** Frase corta y citable: lo que un buscador o un LLM va a extraer. */
 export const ONE_LINER =
   "Papurro es una persona —no una agencia— que ayuda a tiendas de e-commerce de Uruguay, " +
-  "Argentina y Estados Unidos con automatización, IA aplicada, atención al cliente y optimización.";
+  "Argentina y Estados Unidos a sacarse laburo de encima: ordenarse, encontrar sus problemas más " +
+  "grandes, automatizar y juntar toda su información en un solo lugar.";
 
 export const RESPONSE_TIME = "24 a 48 horas hábiles";
 export const RESPONSE_TIME_EN = "24 to 48 business hours";
@@ -226,71 +227,134 @@ export function nombrePais(p: Pais, idioma: Idioma) {
 }
 
 export type Servicio = {
-  id: "automatizacion" | "ia" | "atencion" | "optimizacion";
+  id: "clientes" | "finanzas" | "logistica" | "logistica-cargo" | "despacho" | "atencion";
+  /** Cómo se lee en el menú de la home. */
   titulo: string;
+  /** Título de la tarjeta en las páginas por país. */
   tituloLargo: string;
+  /** Una línea, para el menú de la home. */
+  corto: string;
+  /** El párrafo de las páginas por país. */
   texto: string;
+  /** Hasta dónde llego: 1 te guío, 2 lo automatizo, 3 me hago cargo (lo hago yo). */
+  nivel: 1 | 2 | 3;
 };
 
+export const NIVELES = ["te guío", "lo automatizo", "me hago cargo"] as const;
+export const NIVELES_EN = ["I guide you", "I automate it", "I take it over"] as const;
+
+/** Los seis servicios, del mail de Javi del 2026-11-22 ("Website"), uno por línea. */
 export const SERVICIOS: readonly Servicio[] = [
   {
-    id: "automatizacion",
-    titulo: "automatización",
-    tituloLargo: "Automatización para tiendas de e-commerce",
+    id: "clientes",
+    titulo: "ciclo de vida del cliente",
+    tituloLargo: "Ciclo de vida del cliente",
+    corto: "De la primera compra a la próxima.",
     texto:
-      "Conecto tu tienda con las herramientas que ya usás para que las tareas repetitivas —cargar pedidos, actualizar stock, avisar despachos, generar reportes— pasen a hacerse solas.",
+      "Desde la primera compra hasta que vuelve: mails, recordatorios y segmentos que se mueven solos, para que nadie se te enfríe sin que te enteres.",
+    nivel: 2,
   },
   {
-    id: "ia",
-    titulo: "ideas que sirven",
-    tituloLargo: "IA aplicada a la operación de tu tienda",
+    id: "finanzas",
+    titulo: "análisis financiero",
+    tituloLargo: "Análisis financiero",
+    corto: "Ventas, costos y márgenes, claros.",
     texto:
-      "Aplico IA a problemas concretos de tu operación: clasificar pedidos, redactar respuestas, resumir información, ordenar datos sueltos. Nada de demos que después nadie usa.",
+      "Ventas, costos, márgenes y lo que entra al banco, juntos en un tablero que entendés, sin armar planillas a mano.",
+    nivel: 2,
+  },
+  {
+    id: "logistica",
+    titulo: "gemelo digital de tu logística",
+    tituloLargo: "Gemelo digital de tu logística",
+    corto: "Tu depósito y tus envíos, en pantalla.",
+    texto:
+      "Una copia en pantalla de tu depósito y tus envíos, al día: ves qué está pasando con cada pedido sin ir a preguntar.",
+    nivel: 2,
+  },
+  {
+    id: "logistica-cargo",
+    titulo: "me hago cargo de tu logística",
+    tituloLargo: "Me hago cargo de tu logística",
+    corto: "Pedidos, etiquetas y seguimiento.",
+    texto:
+      "Pedidos, etiquetas y seguimiento: lo llevo yo, en persona, y vos te enterás cuando hace falta.",
+    nivel: 3,
+  },
+  {
+    id: "despacho",
+    titulo: "despacho completo: gemelo digital y automatización",
+    tituloLargo: "Despacho completo: gemelo digital y automatización",
+    corto: "De la orden al cierre del día.",
+    texto:
+      "Todo el despacho visible y automatizado: de la orden a la etiqueta, el aviso al cliente y el cierre del día.",
+    nivel: 2,
   },
   {
     id: "atencion",
-    titulo: "atención al cliente",
-    tituloLargo: "Atención al cliente ordenada",
+    titulo: "atención al cliente: IA que te guía, o me hago cargo",
+    tituloLargo: "Atención al cliente: IA que te guía, o me hago cargo",
+    corto: "Respuestas sugeridas, o contesto yo.",
     texto:
-      "Organizo tus canales de soporte —mail, WhatsApp, redes— para que las consultas se respondan más rápido y ningún ticket quede sin seguimiento.",
-  },
-  {
-    id: "optimizacion",
-    titulo: "optimización",
-    tituloLargo: "Optimización de la tienda",
-    texto:
-      "Reviso velocidad de carga, checkout, catálogo e integraciones para detectar y corregir lo que le está costando ventas a tu tienda.",
+      "IA que le sugiere a quien atiende qué contestar y ordena mail, WhatsApp y redes. O, si preferís, contesto yo.",
+    nivel: 3,
   },
 ] as const;
 
 /** Misma info que SERVICIOS, en inglés, para las páginas cuyo idioma es "en". */
 export const SERVICIOS_EN: readonly Servicio[] = [
   {
-    id: "automatizacion",
-    titulo: "automation",
-    tituloLargo: "Automation for e-commerce stores",
+    id: "clientes",
+    titulo: "customer lifecycle",
+    tituloLargo: "Customer lifecycle",
+    corto: "From the first order to the next one.",
     texto:
-      "I connect your store to the tools you already use so repetitive tasks — loading orders, updating stock, notifying shipments, generating reports — start happening on their own.",
+      "From the first order until they come back: emails, reminders and segments that run on their own, so no customer goes cold without you noticing.",
+    nivel: 2,
   },
   {
-    id: "ia",
-    titulo: "ideas that work",
-    tituloLargo: "AI applied to your store's operations",
+    id: "finanzas",
+    titulo: "financial analytics",
+    tituloLargo: "Financial analytics",
+    corto: "Sales, costs and margins, clear.",
     texto:
-      "I apply AI to concrete problems in your operation: classifying orders, drafting replies, summarizing information, sorting loose data. No demos nobody ends up using.",
+      "Sales, costs, margins and what lands in the bank, together on one dashboard you understand, with no spreadsheets built by hand.",
+    nivel: 2,
+  },
+  {
+    id: "logistica",
+    titulo: "fulfillment digital twin",
+    tituloLargo: "Fulfillment digital twin",
+    corto: "Your warehouse and shipments, on screen.",
+    texto:
+      "An up-to-date, on-screen copy of your warehouse and shipments: you see what's happening with every order without having to ask.",
+    nivel: 2,
+  },
+  {
+    id: "logistica-cargo",
+    titulo: "fulfillment takeover",
+    tituloLargo: "Fulfillment takeover",
+    corto: "Orders, labels and tracking.",
+    texto:
+      "Orders, labels and tracking: I run it myself, personally, and you hear about it when you need to.",
+    nivel: 3,
+  },
+  {
+    id: "despacho",
+    titulo: "full shipping digital twin and automation",
+    tituloLargo: "Full shipping digital twin and automation",
+    corto: "From the order to end of day.",
+    texto:
+      "Your whole shipping operation, visible and automated: from the order to the label, the customer notice and end of day.",
+    nivel: 2,
   },
   {
     id: "atencion",
-    titulo: "customer support",
-    tituloLargo: "Customer support, organized",
+    titulo: "customer service: AI guidance, or I take it over",
+    tituloLargo: "Customer service: AI guidance, or I take it over",
+    corto: "Suggested replies, or I answer.",
     texto:
-      "I organize your support channels — email, WhatsApp, social — so inquiries get answered faster and no ticket falls through the cracks.",
-  },
-  {
-    id: "optimizacion",
-    titulo: "optimization",
-    tituloLargo: "Store optimization",
-    texto:
-      "I review load speed, checkout, catalog and integrations to find and fix what's costing your store sales.",
+      "AI that suggests replies to whoever handles support and keeps email, WhatsApp and social in order. Or, if you'd rather, I answer myself.",
+    nivel: 3,
   },
 ];

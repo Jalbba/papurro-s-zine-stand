@@ -20,7 +20,7 @@ const homeHead: HeadData = {
   path: "/",
   title: "Automatización e-commerce en Uruguay, Argentina y EE.UU. · Papurro",
   description:
-    "Una persona (no una agencia) que automatiza tiendas de e-commerce en Uruguay, Argentina y EE.UU.: IA aplicada, atención al cliente y optimización.",
+    "Una persona (no una agencia) que le saca laburo de encima a tiendas de e-commerce en Uruguay, Argentina y EE.UU.: clientes, números, logística, despacho y atención al cliente.",
   lang: "es",
   ogLocale: "es_UY",
 };

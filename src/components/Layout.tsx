@@ -111,7 +111,7 @@ const FOOTER_TXT = {
   es: {
     inicio: "Papurro, inicio",
     resumen:
-      "Automatización, IA aplicada, atención al cliente y optimización para tiendas de " +
+      "Clientes, números, logística, despacho y atención al cliente para tiendas de " +
       "e-commerce de Uruguay, Argentina y Estados Unidos. Una persona, no una agencia.",
     paisesAria: "Países atendidos",
     dondeTrabajo: "dónde trabajo",
@@ -126,7 +126,7 @@ const FOOTER_TXT = {
   en: {
     inicio: "Papurro, home",
     resumen:
-      "Automation, applied AI, customer support and optimization for e-commerce stores " +
+      "Customers, numbers, fulfillment, shipping and customer service for e-commerce stores " +
       "in Uruguay, Argentina and the United States. One person, not an agency.",
     paisesAria: "Countries served",
     dondeTrabajo: "where I work",

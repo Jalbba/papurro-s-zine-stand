@@ -1,5 +1,13 @@
 import { PMark } from "@/components/Logo";
-import { DoodleChat, DoodleGear, DoodleSpark, DoodleSpeed, Squiggle } from "@/components/Doodles";
+import {
+  DoodleChat,
+  DoodleClock,
+  DoodleGear,
+  DoodleMail,
+  DoodleSpark,
+  DoodleSpeed,
+  Squiggle,
+} from "@/components/Doodles";
 import { GlFondo } from "@/components/GlFondo";
 import { Page } from "@/components/Layout";
 import {
@@ -14,10 +22,12 @@ import type { PaisContenido } from "@/content/countries";
 import { DIAGNOSTICO, DIAGNOSTICO_EN, SERVICIOS, SERVICIOS_EN, mailtoPais } from "@/site";
 
 const ICONOS = {
-  automatizacion: DoodleGear,
-  ia: DoodleSpark,
+  clientes: DoodleMail,
+  finanzas: DoodleSpark,
+  logistica: DoodleGear,
+  "logistica-cargo": DoodleSpeed,
+  despacho: DoodleClock,
   atencion: DoodleChat,
-  optimizacion: DoodleSpeed,
 } as const;
 
 const TXT = {
@@ -49,7 +59,7 @@ const TXT = {
       "Ninguna de estas es una lista cerrada: si tu quilombo es otro, contámelo y te digo si lo puedo resolver o no.",
     serviciosTitulo: (
       <>
-        los <span className="marker">cuatro</span> frentes
+        los <span className="marker">seis</span> frentes
       </>
     ),
     preguntasTitulo: "preguntas frecuentes de",
@@ -80,7 +90,7 @@ const TXT = {
       "This isn't a closed list: tell me what's actually slowing you down and I'll tell you if I can fix it.",
     serviciosTitulo: (
       <>
-        the <span className="marker">four</span> fronts
+        the <span className="marker">six</span> fronts
       </>
     ),
     preguntasTitulo: "frequently asked questions about",
@@ -209,7 +219,7 @@ export default function CountryPage({ pais }: { pais: PaisContenido }) {
         </h2>
         <Squiggle className="mt-3" />
 
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2">
+        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {servicios.map(({ id, tituloLargo, texto }) => {
             const Icon = ICONOS[id];
             return (

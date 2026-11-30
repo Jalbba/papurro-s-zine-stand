@@ -16,6 +16,7 @@ import {
   PERFILES,
   PERFILES_PERSONA,
   RESPONSE_TIME,
+  SERVICIOS,
   SITE_NAME,
   SITE_URL,
   WHATSAPP_E164,
@@ -60,10 +61,12 @@ export function escapeHtml(value: string) {
 const KNOWS_ABOUT = [
   "e-commerce",
   "Automatización de e-commerce",
-  "Inteligencia artificial aplicada",
+  "Ciclo de vida del cliente",
+  "Análisis financiero",
+  "Logística de e-commerce",
+  "Gemelo digital",
   "Atención al cliente",
-  "Optimización de tiendas online",
-  "Integraciones de e-commerce",
+  "Inteligencia artificial aplicada",
 ];
 
 /** `sameAs` sólo si hay perfiles cargados: un array vacío no aporta al grafo. */
@@ -138,12 +141,7 @@ export function professionalServiceLd(): Record<string, unknown> {
           provider: { "@id": ORG_ID },
         },
       },
-      ...[
-        "Automatización de tareas de la tienda",
-        "IA aplicada a la operación",
-        "Puesta a punto de atención al cliente",
-        "Optimización de velocidad, checkout y catálogo",
-      ].map((n) => ({
+      ...SERVICIOS.map((s) => s.tituloLargo).map((n) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name: n, provider: { "@id": ORG_ID } },
         priceSpecification: {
@@ -236,7 +234,7 @@ export function serviceLd(opts: {
     "@id": `${absUrl(opts.path)}#servicio`,
     name: opts.name,
     description: opts.description,
-    serviceType: "Automatización y optimización de tiendas de e-commerce",
+    serviceType: "Automatización y operación de tiendas de e-commerce",
     provider: { "@id": ORG_ID },
     areaServed: opts.areaNames.map((name, i) => ({
       "@type": "Country",

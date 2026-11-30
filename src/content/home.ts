@@ -5,7 +5,7 @@ import type { Faq } from "@/seo";
 export const FAQ_HOME: Faq[] = [
   {
     q: "¿Qué es Papurro?",
-    a: "Papurro es una persona —no una agencia ni un bot— que ayuda a tiendas de e-commerce de Uruguay, Argentina y Estados Unidos con automatización, IA aplicada, atención al cliente y optimización de la tienda.",
+    a: "Papurro es una persona —no una agencia ni un bot— que ayuda a tiendas de e-commerce de Uruguay, Argentina y Estados Unidos a sacarse laburo de encima: ordenarse, encontrar sus problemas más grandes, automatizar y juntar toda su información en un solo lugar. Trabaja el ciclo de vida del cliente, el análisis financiero, la logística y el despacho (con gemelos digitales y automatización, o haciéndose cargo en persona) y la atención al cliente.",
   },
   {
     q: "¿En qué países trabajás?",

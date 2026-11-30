@@ -1,14 +1,6 @@
 import { useEffect, useState } from "react";
 import { PMark } from "@/components/Logo";
-import {
-  DoodleChat,
-  DoodleClock,
-  DoodleGear,
-  DoodleMail,
-  DoodleSpark,
-  DoodleSpeed,
-  Squiggle,
-} from "@/components/Doodles";
+import { DoodleChat, DoodleClock, DoodleMail, DoodleSpeed, Squiggle } from "@/components/Doodles";
 import { GlFondo } from "@/components/GlFondo";
 import { Page } from "@/components/Layout";
 import {
@@ -19,21 +11,7 @@ import {
   ResumenRapido,
 } from "@/components/sections";
 import { FAQ_HOME } from "@/content/home";
-import { DIAGNOSTICO, MAILTO, PAISES, SERVICIOS, nombrePais } from "@/site";
-
-const ICONOS = {
-  automatizacion: DoodleGear,
-  ia: DoodleSpark,
-  atencion: DoodleChat,
-  optimizacion: DoodleSpeed,
-} as const;
-
-const TINTES = {
-  automatizacion: "color-mix(in oklab, var(--grad-teal) 14%, white)",
-  ia: "color-mix(in oklab, var(--grad-pink) 12%, white)",
-  atencion: "color-mix(in oklab, var(--grad-yellow) 20%, white)",
-  optimizacion: "color-mix(in oklab, var(--grad-purple) 12%, white)",
-} as const;
+import { DIAGNOSTICO, MAILTO, NIVELES, PAISES, SERVICIOS, nombrePais } from "@/site";
 
 const pasos = [
   {
@@ -61,6 +39,31 @@ const pasos = [
   },
 ];
 
+const ESCALONES = [
+  { tag: "primero", titulo: "te ayudo a ordenarte", color: "var(--grad-teal)" },
+  {
+    tag: "después",
+    titulo: "te ayudo a encontrar tus problemas más grandes",
+    color: "var(--grad-yellow)",
+  },
+  { tag: "ahí", titulo: "te ayudo a automatizar y a bajar el laburo", color: "var(--grad-pink)" },
+  {
+    tag: "y al final",
+    titulo: "te ayudo a juntar toda tu información en un solo lugar",
+    color: "var(--grad-purple)",
+  },
+];
+
+function Puntos({ n }: { n: number }) {
+  return (
+    <span className="inline-flex gap-1" aria-hidden="true">
+      {[1, 2, 3].map((i) => (
+        <span key={i} className={`h-2.5 w-2.5 rounded-full ${i <= n ? "bg-ink" : "bg-hairline"}`} />
+      ))}
+    </span>
+  );
+}
+
 export default function Home() {
   const [paisIdx, setPaisIdx] = useState(0);
 
@@ -77,71 +80,91 @@ export default function Home() {
     <Page ctaHref="#diagnostico">
       {/* Hero */}
       <section
-        className="panel wash relative px-5 py-10 sm:px-10 sm:py-16"
+        className="panel wash relative px-5 py-10 text-center sm:px-10 sm:py-16"
         aria-labelledby="hero-title"
       >
         <GlFondo preset="hero" />
 
-        <div className="relative grid items-center gap-8 md:grid-cols-[1.1fr_0.9fr]">
-          <div>
-            <p className="pill px-3 py-1.5 text-xs sm:text-sm">
-              Para tiendas de e-commerce en{" "}
-              <span aria-live="polite">
-                {nombrePais(pais, "es")} {pais.bandera}
-              </span>
-            </p>
-
-            <h1
-              id="hero-title"
-              className="mt-5 text-[2.9rem] leading-[1.06] sm:text-6xl md:text-7xl"
-            >
-              hagamos que tu e-commerce <span className="marker">labure solo</span>.
-            </h1>
-
-            {/* Primer párrafo después del H1: es el que levanta un crawler que no
-                baja hasta el resumen. Arranca con sujeto —"soy Papurro"— para que
-                se pueda citar suelto, sin repetir el ONE_LINER de más abajo. */}
-            <p className="mt-5 max-w-md text-base font-semibold sm:text-lg">
-              Soy Papurro: una sola persona que automatiza tiendas de e-commerce de Uruguay,
-              Argentina y Estados Unidos. No soy una agencia. Saco del medio las tareas repetitivas
-              y te devuelvo las horas.
-            </p>
-
-            <a href="#diagnostico" className="btn-press btn-ink mt-7 px-6 py-4 text-lg sm:text-xl">
-              diagnóstico gratis de {DIAGNOSTICO.minutos} min →
-            </a>
-
-            <p className="mt-3 text-xs font-semibold text-ink-soft">
-              Sin compromiso. Contesto yo, no un bot.
-            </p>
-          </div>
-
-          <div className="mx-auto w-[15rem] sm:w-[21rem]">
+        <div className="relative mx-auto max-w-3xl">
+          <div className="mx-auto w-[9rem] sm:w-[12rem]">
             <PMark
               className="mascot-idle h-auto w-full drop-shadow-[0_30px_45px_rgba(10,17,40,0.25)]"
               alt="Papurro, la P del logo, saludando"
               priority
             />
           </div>
+
+          <p className="pill mt-5 px-3 py-1.5 text-xs sm:text-sm">
+            Para tiendas de e-commerce en{" "}
+            <span aria-live="polite">
+              {nombrePais(pais, "es")} {pais.bandera}
+            </span>
+          </p>
+
+          <h1 id="hero-title" className="mt-5 text-[3.1rem] leading-[1.04] sm:text-7xl md:text-8xl">
+            sacate <span className="marker">laburo</span> de encima.
+          </h1>
+
+          {/* Primer párrafo después del H1: es el que levanta un crawler que no
+              baja hasta el resumen. Arranca con sujeto para que se pueda citar suelto. */}
+          <p className="mx-auto mt-5 max-w-md text-base font-semibold sm:text-lg">
+            Tener un e-commerce se siente como mil tareas chiquitas. Soy Papurro: una sola persona
+            que te ayuda a sacártelas, en tiendas de Uruguay, Argentina y Estados Unidos.
+          </p>
+
+          <a
+            href="#diagnostico"
+            className="btn-press btn-rainbow mt-7 px-6 py-4 text-lg sm:text-xl"
+          >
+            diagnóstico gratis de {DIAGNOSTICO.minutos} min →
+          </a>
+
+          <p className="mt-3 text-xs font-semibold text-ink-soft">
+            Una persona, no una agencia. Contesto yo, no un bot.
+          </p>
         </div>
       </section>
 
       {/* Respuesta corta: lo primero que levanta un buscador o un asistente de IA */}
       <section className="card p-5 sm:p-9" aria-labelledby="que-es-title">
         <h2 id="que-es-title" className="text-2xl sm:text-3xl">
-          automatización, ia y soporte para tiendas <span className="marker">e-commerce</span>
+          menos tareas chiquitas para tu <span className="marker">e-commerce</span>
         </h2>
         <div className="mt-5">
           <ResumenRapido>
             Papurro es una persona —no una agencia ni un bot— que ayuda a tiendas de e-commerce de
-            Uruguay, Argentina y Estados Unidos con automatización, IA aplicada, atención al cliente
-            y optimización. Presupuesto por proyecto, sin planes mensuales. Contacto:{" "}
+            Uruguay, Argentina y Estados Unidos a ordenarse, encontrar sus problemas más grandes,
+            automatizar y juntar toda su información en un solo lugar: clientes, números, logística,
+            despacho y atención al cliente. Presupuesto por proyecto, sin planes mensuales.
+            Contacto:{" "}
             <a href={MAILTO} className="underline underline-offset-4">
               info@papurro.com
             </a>
             , con respuesta en 24 a 48 horas hábiles.
           </ResumenRapido>
         </div>
+      </section>
+
+      {/* La escalera: cómo te ayudo */}
+      <section className="card p-5 sm:p-9" aria-labelledby="escalera-title">
+        <h2 id="escalera-title" className="text-3xl sm:text-5xl">
+          de a <span className="marker">un escalón</span>
+        </h2>
+        <Squiggle className="mt-3" />
+
+        <ol className="mt-8 space-y-5">
+          {ESCALONES.map(({ tag, titulo, color }) => (
+            <li key={titulo} className="grid grid-cols-[8px_1fr] gap-4">
+              <span className="rounded-full" style={{ background: color }} aria-hidden="true" />
+              <div className="py-1">
+                <p className="text-xs font-extrabold uppercase tracking-wide text-ink-soft">
+                  {tag}
+                </p>
+                <h3 className="mt-1 text-2xl sm:text-3xl">{titulo}</h3>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       {/* Servicios */}
@@ -151,28 +174,32 @@ export default function Home() {
         </h2>
         <Squiggle className="mt-3" />
 
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2">
-          {SERVICIOS.map(({ id, titulo, texto, tituloLargo }) => {
-            const Icon = ICONOS[id];
-            return (
-              <li key={id} className="card card-hover border border-hairline p-5">
-                <span className="chip h-14 w-14" style={{ background: TINTES[id] }}>
-                  <Icon className="h-7 w-7 text-ink" />
-                </span>
-                <h3 className="mt-4 text-xl sm:text-2xl">{titulo}</h3>
-                <p className="mt-1 text-xs font-bold uppercase tracking-wide text-ink-soft">
-                  {tituloLargo}
-                </p>
-                <p className="mt-2 text-sm leading-relaxed sm:text-base">{texto}</p>
-              </li>
-            );
-          })}
+        <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-bold text-ink-soft sm:text-sm">
+          {NIVELES.map((n, i) => (
+            <li key={n} className="flex items-center gap-2">
+              <Puntos n={i + 1} />
+              {n}
+            </li>
+          ))}
         </ul>
 
-        <p className="mt-7 rounded-3xl bg-[color-mix(in_oklab,var(--grad-purple)_8%,white)] px-5 py-4 text-sm font-semibold sm:text-base">
-          ✨ Todo pensado para que tu e-commerce funcione mejor, venda más y te dé tu vida de
-          vuelta.
-        </p>
+        <ul className="mt-5 border-t border-hairline">
+          {SERVICIOS.map(({ id, titulo, corto, nivel }) => (
+            <li
+              key={id}
+              className="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-hairline py-4"
+            >
+              <div>
+                <h3 className="text-lg sm:text-2xl">{titulo}</h3>
+                <p className="mt-1 text-sm sm:text-base">{corto}</p>
+              </div>
+              <span>
+                <Puntos n={nivel} />
+                <span className="sr-only">{NIVELES[nivel - 1]}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <GrillaPaises />

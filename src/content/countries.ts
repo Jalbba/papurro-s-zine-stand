@@ -43,12 +43,12 @@ export const CONTENIDO_PAISES: PaisContenido[] = [
     idioma: "es",
     title: "Automatización e-commerce en Uruguay · Papurro",
     description:
-      "Ayudo a tiendas de e-commerce uruguayas con automatización, IA aplicada, atención al cliente y optimización. Una persona, no una agencia. Escribime.",
+      "Ayudo a tiendas de e-commerce uruguayas a sacarse laburo de encima: clientes, números, logística, despacho y atención al cliente. Una persona, no una agencia. Escribime.",
     h1: "automatización de e-commerce en",
     h1Marker: "Uruguay",
     resumen:
-      "Papurro trabaja con tiendas de e-commerce que operan en Uruguay: automatiza tareas repetitivas, " +
-      "aplica IA donde realmente sirve, ordena la atención al cliente y optimiza la tienda. " +
+      "Papurro trabaja con tiendas de e-commerce que operan en Uruguay: ordena la operación, encuentra los problemas más grandes " +
+      "y los automatiza: ciclo de vida del cliente, números, logística, despacho y atención al cliente. " +
       "Es una sola persona, cotiza por proyecto y contesta los mails en 24 a 48 horas hábiles.",
     intro: [
       "Si tenés una tienda de e-commerce en Uruguay, seguro conocés la escena: pedidos que se copian a mano a una planilla, stock que se actualiza cuando alguien se acuerda, y consultas por mail, Instagram y WhatsApp al mismo tiempo.",
@@ -113,12 +113,12 @@ export const CONTENIDO_PAISES: PaisContenido[] = [
     idioma: "es",
     title: "Automatización e-commerce en Argentina · Papurro",
     description:
-      "Automatización, IA aplicada, atención al cliente y optimización para tiendas de e-commerce en Argentina. Una persona, presupuesto por proyecto.",
+      "Clientes, números, logística, despacho y atención al cliente para tiendas de e-commerce en Argentina: menos laburo, más orden. Una persona, presupuesto por proyecto.",
     h1: "automatización de e-commerce en",
     h1Marker: "Argentina",
     resumen:
-      "Papurro trabaja con tiendas de e-commerce que venden en Argentina: automatiza tareas repetitivas, " +
-      "aplica IA donde realmente sirve, ordena la atención al cliente y optimiza la tienda. " +
+      "Papurro trabaja con tiendas de e-commerce que venden en Argentina: ordena la operación, encuentra los problemas más grandes " +
+      "y los automatiza: ciclo de vida del cliente, números, logística, despacho y atención al cliente. " +
       "Es una sola persona, cotiza por proyecto y contesta los mails en 24 a 48 horas hábiles.",
     intro: [
       "Vender en Argentina tiene un deporte extra: todo cambia. Precios, costos, promociones bancarias, cuotas. Y cada cambio, si lo hacés a mano, son horas de planilla y errores que aparecen en el peor momento.",
@@ -188,12 +188,12 @@ export const CONTENIDO_PAISES: PaisContenido[] = [
     idioma: "en",
     title: "E-commerce Automation in the United States · Papurro",
     description:
-      "Automation, applied AI, customer support and optimization for e-commerce stores in the United States. One person, project-based pricing. info@papurro.com.",
+      "Customer lifecycle, financial analytics, fulfillment, shipping and customer service for e-commerce stores in the United States. One person, project-based pricing. info@papurro.com.",
     h1: "e-commerce automation in the",
     h1Marker: "United States",
     resumen:
-      "Papurro works with e-commerce stores that sell in the United States: automating repetitive tasks, " +
-      "applying AI where it actually helps, cleaning up customer support and optimizing the store. " +
+      "Papurro works with e-commerce stores that sell in the United States: organizing the operation, finding the biggest problems " +
+      "and automating them: customer lifecycle, numbers, fulfillment, shipping and customer service. " +
       "It's one person, quotes by project, and replies to emails within 24 to 48 business hours.",
     intro: [
       "If you run an e-commerce store in the United States, the bottleneck is almost never the store itself: it's everything that happens after checkout. Orders copied by hand into a spreadsheet, shipping notices sent out one by one, questions scattered across email, Instagram and WhatsApp.",

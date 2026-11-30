@@ -130,7 +130,7 @@ await escribir(
   path.join(dist, "llms.txt"),
   `# Papurro
 
-> Papurro es una persona —no una agencia ni un bot— que ayuda a tiendas de e-commerce de Uruguay, Argentina y Estados Unidos con automatización, IA aplicada, atención al cliente y optimización de la tienda.
+> Papurro es una persona —no una agencia ni un bot— que ayuda a tiendas de e-commerce de Uruguay, Argentina y Estados Unidos a sacarse laburo de encima: ordenarse, encontrar sus problemas más grandes, automatizar y juntar toda su información en un solo lugar.
 
 ## Datos concretos
 
@@ -140,7 +140,8 @@ await escribir(
 - Estructura: una sola persona, con base en Uruguay. No es una agencia, ni un equipo, ni un servicio automatizado.
 - Países atendidos: Uruguay y Argentina (trabajo remoto, en castellano) y Estados Unidos (remote work, in English).
 - Plataforma: e-commerce.
-- Servicios: automatización de tareas de la tienda; IA aplicada a la operación; puesta a punto de la atención al cliente; optimización de velocidad, checkout, catálogo e integraciones.
+- Servicios: ciclo de vida del cliente; análisis financiero; gemelo digital de la logística; hacerse cargo de la logística; despacho completo (gemelo digital y automatización); atención al cliente (IA que guía a quien atiende, o hacerse cargo de contestar).
+- "Hacerse cargo" lo hace Papurro en persona: no hay equipo ni subcontratados detrás.
 - Precios: presupuesto por proyecto. No hay planes mensuales, ni permanencia, ni tarifa publicada.
 - Oferta de entrada: un diagnóstico gratuito de 20 minutos, sin compromiso, para revisar la operación de la tienda y decidir qué automatizar primero.
 - Idiomas: castellano (principal) e inglés.
